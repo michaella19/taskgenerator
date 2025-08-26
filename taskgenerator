@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Manager</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f8f7f8;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    #taskInput {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 200px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px;
+    }
+    .board {
+      display: flex;
+      justify-content: space-around;
+    }
+    .column {
+      background: #e39ae6;
+      padding: 10px;
+      width: 30%;
+      min-height: 200px;
+      border: 1px solid #fa82e6;
+    }
+    .column h3 {
+      text-align: center;
+    }
+    .task {
+      background: #eb94df;
+      margin: 5px;
+      padding: 10px;
+      cursor: grab;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Task Manager</h2>
+  <div id="taskInput">
+    <input type="text" id="taskName" placeholder="" />
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <div class="board">
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <h3>To Do</h3>
+    </div>
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <h3>In Progress</h3>
+    </div>
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <h3>Done</h3>
+    </div>
+  </div>
+
+  <script>
+    let taskId = 0;
+
+    function addTask() {
+      const name = document.getElementById("taskName").value;
+      if (!name) return;
+
+      const task = document.createElement("div");
+      task.className = "task";
+      task.draggable = true;
+      task.id = "task-" + taskId++;
+      task.textContent = name;
+      task.ondragstart = drag;
+
+      document.querySelectorAll(".column")[0].appendChild(task);
+      document.getElementById("taskName").value = "";
+    }
+
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+
+    function drag(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+      ev.preventDefault();
+      const data = ev.dataTransfer.getData("text");
+      ev.target.closest(".column").appendChild(document.getElementById(data));
+    }
+  </script>
+
+</body>
+</html>
